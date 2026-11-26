@@ -71,7 +71,7 @@ export default function Closet() {
   function card(o: CatalogObject, grid = false, active = false) {
     const locked = !state.ownedObjects.includes(o.id);
     return (
-      <Glass
+      <View
         style={{
           width: grid ? (width - 60) / 3 : 190,
           height: grid ? 145 : 210,
@@ -79,6 +79,7 @@ export default function Closet() {
           padding: grid ? 8 : 10,
           alignItems: "center",
           justifyContent: "center",
+          backgroundColor: grid ? "#141A2EF0" : "transparent",
         }}
       >
         <Image
@@ -119,7 +120,7 @@ export default function Closet() {
             <Icon name="lock" size={grid ? 13 : 17} />
           </View>
         )}
-      </Glass>
+      </View>
     );
   }
   return (
@@ -223,7 +224,7 @@ export default function Closet() {
         </View>
         {filters && (
           <View testID="closet-filters" style={{ gap: 14 }}>
-            <Glass
+            <View
               style={{
                 height: 44,
                 borderRadius: 23,
@@ -253,7 +254,7 @@ export default function Closet() {
                   <Copy size={11}>{label}</Copy>
                 </Pressable>
               ))}
-            </Glass>
+            </View>
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -282,7 +283,7 @@ export default function Closet() {
                     minHeight: 32,
                     borderRadius: 16,
                     backgroundColor:
-                      category === label ? "#FFFFFF22" : "#FFFFFF08",
+                      category === label ? "#FFFFFF22" : "transparent",
                     alignItems: "center",
                     justifyContent: "center",
                   }}
@@ -397,7 +398,17 @@ export default function Closet() {
             </Copy>
           </View>
           {object && (
-            <Glass style={{ marginHorizontal: 20, padding: 22, gap: 12 }}>
+            <View
+              style={{
+                marginHorizontal: 20,
+                padding: 22,
+                gap: 12,
+                backgroundColor: "#141A2EF0",
+                borderRadius: 24,
+                borderWidth: 1,
+                borderColor: "#FFFFFF1A",
+              }}
+            >
               <Copy size={10} bold style={{ color: "#B9DCD7" }}>
                 {owned
                   ? "Sende var · 1 adet"
@@ -462,7 +473,7 @@ export default function Closet() {
                   </Copy>
                 </Pressable>
               )}
-            </Glass>
+            </View>
           )}
         </ScrollView>
       )}
