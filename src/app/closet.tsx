@@ -398,81 +398,111 @@ export default function Closet() {
             </Copy>
           </View>
           {object && (
-            <View
-              style={{
-                marginHorizontal: 20,
-                padding: 22,
-                gap: 12,
-                backgroundColor: "#141A2EF0",
-                borderRadius: 24,
-                borderWidth: 1,
-                borderColor: "#FFFFFF1A",
-              }}
-            >
-              <Copy size={10} bold style={{ color: "#B9DCD7" }}>
-                {owned
-                  ? "Sende var · 1 adet"
-                  : object.id >= 36
-                    ? "Kilitli · Çalışarak kazan"
-                    : "Kilitli · Mağaza eşyası"}
-              </Copy>
-              <Copy title size={23}>
-                {object.name}
-              </Copy>
-              <Copy size={13}>{object.description}</Copy>
-              <Copy size={12} style={d.muted}>
-                {owned
-                  ? placement
-                    ? `Şu an ${placement.area === "home" ? "evinde" : "ortak alanda"}. Eşyan sana ait kalır, dilediğinde geri alabilirsin.`
-                    : "Şu an dolabında. Evine yerleştir veya arkadaşlarınla paylaştığın çalışma alanını güzelleştir."
-                  : object.id >= 36
-                    ? `${progress!.target} ${progress!.unit} odaklanma hedefini tamamla; bu eşya dolabına hediye edilsin.`
-                    : "Bu eşya henüz dolabında yok. Mağazadan aldığında evine veya ortak alana yerleştirebilirsin."}
-              </Copy>
-              {object.id >= 36 && !owned && (
-                <Copy size={11} style={{ color: theme.teal }}>
-                  {Math.min(progress!.target, Math.floor(progress!.value))} /{" "}
-                  {progress!.target} {progress!.unit}
-                </Copy>
-              )}
-              {!!notice && (
-                <Copy
-                  accessibilityLiveRegion="polite"
-                  size={12}
-                  style={{ color: theme.teal }}
-                >
-                  {notice}
-                </Copy>
-              )}
-              <View style={{ marginTop: 12 }}>
-                <GameButton onPress={action}>
+            <View style={{ marginHorizontal: 20, marginTop: 18 }}>
+              <View
+                pointerEvents="none"
+                style={{
+                  position: "absolute",
+                  top: -18,
+                  left: 20,
+                  right: 20,
+                  height: 86,
+                  borderRadius: 24,
+                  backgroundColor: "#3D5966A6",
+                  borderWidth: 1,
+                  borderColor: "#B7DBD433",
+                }}
+              />
+              <View
+                pointerEvents="none"
+                style={{
+                  position: "absolute",
+                  top: -9,
+                  left: 10,
+                  right: 10,
+                  height: 86,
+                  borderRadius: 24,
+                  backgroundColor: "#304557E6",
+                  borderWidth: 1,
+                  borderColor: "#B7DBD433",
+                }}
+              />
+              <View
+                style={{
+                  padding: 22,
+                  gap: 12,
+                  backgroundColor: "#141A2EF0",
+                  borderRadius: 24,
+                  borderWidth: 1,
+                  borderColor: "#FFFFFF1A",
+                  boxShadow: "0px 8px 20px rgba(0, 0, 0, 0.28)",
+                }}
+              >
+                <Copy size={10} bold style={{ color: "#B9DCD7" }}>
                   {owned
-                    ? "Yerleştireceğim alanı seç"
-                    : object.id < 36
-                      ? "Mağazada gör"
-                      : progress!.value >= progress!.target
-                        ? "Hediyemi dolaba ekle"
-                        : "Çalışmaya devam et"}
-                </GameButton>
-              </View>
-              {placement && (
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() =>
-                    update((s) => ({
-                      ...s,
-                      objectPlacements: s.objectPlacements.filter(
-                        (p) => p.objectId !== object.id,
-                      ),
-                    }))
-                  }
-                  style={{ padding: 8 }}
-                >
-                  <Copy size={12} style={{ textAlign: "center" }}>
-                    Dolabıma geri al
+                    ? "Sende var · 1 adet"
+                    : object.id >= 36
+                      ? "Kilitli · Çalışarak kazan"
+                      : "Kilitli · Mağaza eşyası"}
+                </Copy>
+                <Copy title size={23}>
+                  {object.name}
+                </Copy>
+                <Copy size={13}>{object.description}</Copy>
+                <Copy size={12} style={d.muted}>
+                  {owned
+                    ? placement
+                      ? `Şu an ${placement.area === "home" ? "evinde" : "ortak alanda"}. Eşyan sana ait kalır, dilediğinde geri alabilirsin.`
+                      : "Şu an dolabında. Evine yerleştir veya arkadaşlarınla paylaştığın çalışma alanını güzelleştir."
+                    : object.id >= 36
+                      ? `${progress!.target} ${progress!.unit} odaklanma hedefini tamamla; bu eşya dolabına hediye edilsin.`
+                      : "Bu eşya henüz dolabında yok. Mağazadan aldığında evine veya ortak alana yerleştirebilirsin."}
+                </Copy>
+                {object.id >= 36 && !owned && (
+                  <Copy size={11} style={{ color: theme.teal }}>
+                    {Math.min(progress!.target, Math.floor(progress!.value))} /{" "}
+                    {progress!.target} {progress!.unit}
                   </Copy>
-                </Pressable>
-              )}
+                )}
+                {!!notice && (
+                  <Copy
+                    accessibilityLiveRegion="polite"
+                    size={12}
+                    style={{ color: theme.teal }}
+                  >
+                    {notice}
+                  </Copy>
+                )}
+                <View style={{ marginTop: 12 }}>
+                  <GameButton onPress={action}>
+                    {owned
+                      ? "Yerleştireceğim alanı seç"
+                      : object.id < 36
+                        ? "Mağazada gör"
+                        : progress!.value >= progress!.target
+                          ? "Hediyemi dolaba ekle"
+                          : "Çalışmaya devam et"}
+                  </GameButton>
+                </View>
+                {placement && (
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() =>
+                      update((s) => ({
+                        ...s,
+                        objectPlacements: s.objectPlacements.filter(
+                          (p) => p.objectId !== object.id,
+                        ),
+                      }))
+                    }
+                    style={{ padding: 8 }}
+                  >
+                    <Copy size={12} style={{ textAlign: "center" }}>
+                      Dolabıma geri al
+                    </Copy>
+                  </Pressable>
+                )}
+              </View>
             </View>
           )}
         </ScrollView>
